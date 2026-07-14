@@ -1,0 +1,2748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    if (localStorage.getItem("greenrak-gate") !== "particulier") {
+      location.replace("/");
+    }
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GreenRak Hydroponics designs smart hydroponic cabinets, decorative green walls, and growing furniture engineered for everyday homes.">
+  <title>GreenRak Hydroponics | Home Hydroponic Furniture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --emerald: #0C3B38;
+      --dark-green: #083734;
+      --near-black: #021F1C;
+      --paper: #F4F0E8;
+      --orange: #58C77B;
+      --soft-grey: #E6E2DA;
+      --card-green: #123F39;
+      --line-light: rgb(244 240 232 / 0.13);
+      --line-dark: rgb(2 31 28 / 0.12);
+      --muted-light: rgb(244 240 232 / 0.68);
+      --muted-dark: rgb(2 31 28 / 0.66);
+      --radius: 16px;
+      --max: 1440px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--near-black);
+      color: var(--paper);
+      font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body.nav-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .shell {
+      width: min(calc(100% - 48px), var(--max));
+      margin-inline: auto;
+    }
+
+    .display {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .eyebrow {
+      color: rgb(244 240 232 / 0.55);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eyebrow.dark {
+      color: rgb(2 31 28 / 0.48);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      gap: 12px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 220ms ease, background 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn.primary {
+      background: var(--paper);
+      color: var(--near-black);
+    }
+
+    .btn.primary:hover {
+      background: white;
+    }
+
+    .btn.dark {
+      background: var(--emerald);
+      color: var(--paper);
+    }
+
+    .btn.dark:hover {
+      background: var(--near-black);
+    }
+
+    .btn.ghost {
+      border: 1px solid rgb(244 240 232 / 0.24);
+      color: var(--paper);
+    }
+
+    .btn.ghost:hover {
+      border-color: rgb(244 240 232 / 0.62);
+      background: rgb(244 240 232 / 0.06);
+    }
+
+    .btn.orange {
+      background: var(--orange);
+      color: var(--near-black);
+    }
+
+    .btn .mark {
+      display: grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--orange);
+      color: var(--near-black);
+      font-size: 0.78rem;
+      line-height: 1;
+      transition: transform 220ms ease;
+    }
+
+    .btn:hover .mark {
+      transform: translateX(3px);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--orange);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 6px rgb(88 199 123 / 0.16);
+      animation: statusPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes statusPulse {
+      50% {
+        opacity: 0.55;
+        box-shadow: 0 0 0 12px rgb(88 199 123 / 0);
+      }
+    }
+
+    .header-sentinel {
+      position: absolute;
+      top: 56px;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      padding: 22px 0;
+      transition: background 240ms ease, border-color 240ms ease, padding 240ms ease, backdrop-filter 240ms ease;
+    }
+
+    .site-header.is-solid {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-light);
+      background: rgb(2 31 28 / 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      padding: 9px 20px;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 100px;
+      width: auto;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.8)) drop-shadow(0 0 3px rgba(0,0,0,0.6));
+    }
+
+    .brand-word {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--paper);
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid rgb(244 240 232 / 0.12);
+      border-radius: 999px;
+      background: rgb(244 240 232 / 0.91);
+      padding: 5px;
+      color: var(--near-black);
+      box-shadow: 0 18px 48px rgb(2 31 28 / 0.18);
+    }
+
+    .main-nav a {
+      position: relative;
+      display: inline-flex;
+      min-height: 34px;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0 16px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      color: rgb(2 31 28 / 0.72);
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      background: var(--emerald);
+      color: var(--paper);
+    }
+
+    .header-end {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: end;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid rgb(244 240 232 / 0.18);
+      border-radius: 999px;
+      background: rgb(244 240 232 / 0.08);
+      padding: 4px;
+    }
+
+    .lang-switch .lang-btn {
+      min-width: 34px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: rgb(244 240 232 / 0.55);
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .lang-switch .lang-btn.active {
+      background: var(--orange);
+      color: var(--near-black);
+    }
+
+    .mobile-panel .lang-switch {
+      justify-self: center;
+      margin-top: 6px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgb(244 240 232 / 0.18);
+      border-radius: 50%;
+      background: rgb(244 240 232 / 0.08);
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--paper);
+      transition: transform 220ms ease, opacity 220ms ease;
+    }
+
+    .menu-toggle span {
+      position: relative;
+    }
+
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .menu-toggle span::before {
+      top: -6px;
+    }
+
+    .menu-toggle span::after {
+      top: 6px;
+    }
+
+    body.nav-open .menu-toggle span {
+      background: transparent;
+    }
+
+    body.nav-open .menu-toggle span::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    body.nav-open .menu-toggle span::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    .mobile-panel {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: var(--near-black);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgb(244 240 232 / 0.035) 1px, transparent 1px),
+        linear-gradient(rgb(244 240 232 / 0.035) 1px, transparent 1px);
+      background-size: 76px 76px;
+      mask-image: linear-gradient(180deg, black, transparent 78%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+    }
+
+    .hero-bg img,
+    .hero-bg video,
+    .hero-bg .img-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.24) contrast(1.08) brightness(0.72);
+      transform: scale(1.02);
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 74% 32%, rgb(88 199 123 / 0.2), transparent 27%),
+        linear-gradient(180deg, rgb(2 31 28 / 0.72), rgb(2 31 28 / 0.44) 42%, rgb(2 31 28 / 0.96)),
+        linear-gradient(90deg, rgb(2 31 28 / 0.86), rgb(2 31 28 / 0.34) 58%, rgb(2 31 28 / 0.74));
+    }
+
+    .hero-content {
+      display: grid;
+      min-height: 100dvh;
+      padding-top: 116px;
+      grid-template-rows: 1fr auto;
+    }
+
+    .hero-main {
+      display: grid;
+      align-items: end;
+      gap: 28px;
+      padding-top: 40px;
+      padding-bottom: 34px;
+    }
+
+    .team-pill {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgb(244 240 232 / 0.13);
+      border-radius: 999px;
+      background: rgb(2 31 28 / 0.52);
+      padding: 9px 16px 9px 10px;
+      backdrop-filter: blur(16px);
+      color: rgb(244 240 232 / 0.78);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .avatar-stack {
+      display: flex;
+      padding-left: 5px;
+    }
+
+    .avatar-stack span {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      margin-left: -5px;
+      place-items: center;
+      border: 2px solid var(--near-black);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--paper), #9ccbb4);
+      color: var(--near-black);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.62rem;
+      font-weight: 900;
+    }
+
+    .hero-title {
+      max-width: 1160px;
+      margin-left: 0;
+      font-size: clamp(4rem, 10.6vw, 10.9rem);
+      font-weight: 800;
+      line-height: 0.88;
+      text-transform: uppercase;
+    }
+
+    .hero-title span {
+      display: block;
+      transform: translateY(24px);
+      opacity: 0;
+      animation: riseIn 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-title span:nth-child(2) {
+      animation-delay: 110ms;
+    }
+
+    .hero-title span:nth-child(3) {
+      animation-delay: 220ms;
+    }
+
+    @keyframes riseIn {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: end;
+      border-top: 1px solid var(--line-light);
+      padding: 28px 0 36px;
+    }
+
+    .hero-kicker {
+      max-width: 280px;
+      font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.35;
+      opacity: 0.72;
+    }
+
+    .hero-bottom .eyebrow {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: var(--muted-light);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+    }
+
+    .hero-copy p {
+      margin-bottom: 22px;
+      color: var(--muted-light);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pilot-card {
+      overflow: hidden;
+      border: 1px solid rgb(244 240 232 / 0.14);
+      border-radius: var(--radius);
+      background: rgb(18 63 57 / 0.82);
+      box-shadow: 0 28px 80px rgb(0 0 0 / 0.26);
+      backdrop-filter: blur(18px);
+      transition: transform 260ms ease, border-color 260ms ease;
+    }
+
+    .pilot-card:hover {
+      transform: translateY(-5px);
+      border-color: rgb(244 240 232 / 0.34);
+    }
+
+    .pilot-card img,
+    .pilot-card .img-placeholder {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      filter: saturate(1.2) contrast(1.06) brightness(0.9);
+    }
+
+    .pilot-card .body {
+      padding: 18px;
+    }
+
+    .pilot-card h3 {
+      margin: 10px 0 6px;
+      font-size: 1.05rem;
+      line-height: 1.18;
+    }
+
+    .pilot-card p {
+      color: rgb(244 240 232 / 0.54);
+      font-size: 0.76rem;
+      line-height: 1.55;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(78px, 9vw, 132px) 0;
+    }
+
+    .dark-section {
+      background:
+        radial-gradient(circle at 88% 10%, rgb(88 199 123 / 0.11), transparent 25%),
+        linear-gradient(180deg, var(--near-black), #052a27);
+      color: var(--paper);
+    }
+
+    .light-section {
+      background: var(--paper);
+      color: var(--near-black);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(42px, 7vw, 112px);
+      align-items: start;
+    }
+
+    .intro-grid h2 {
+      max-width: 680px;
+      font-size: clamp(2.25rem, 5vw, 5.4rem);
+      font-weight: 800;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .intro-panel {
+      border-left: 1px solid var(--line-light);
+      padding-left: clamp(28px, 4vw, 58px);
+    }
+
+    .intro-panel p {
+      color: var(--muted-light);
+      font-size: clamp(1rem, 1.45vw, 1.3rem);
+      line-height: 1.7;
+    }
+
+    .intro-panel p + p {
+      margin-top: 22px;
+    }
+
+    .intro-grid .eyebrow {
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 16px;
+      max-width: 760px;
+      margin-bottom: 46px;
+    }
+
+    .section-head.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4.2vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .section-head p {
+      max-width: 680px;
+      color: var(--muted-light);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .section-head.dark p {
+      color: var(--muted-dark);
+    }
+
+    .section-note {
+      max-width: 760px;
+      margin-top: 34px;
+      border-left: 2px solid var(--orange);
+      padding-left: 18px;
+      color: var(--muted-light);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .expertise-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .expert-card {
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      background: var(--card-green);
+      transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+    }
+
+    .expert-card:hover {
+      transform: translateY(-5px);
+      border-color: rgb(244 240 232 / 0.32);
+      background: #164a43;
+    }
+
+    .expert-card .image {
+      height: 196px;
+      overflow: hidden;
+    }
+
+    .expert-card img,
+    .expert-card .img-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.22) contrast(1.06) brightness(0.83);
+      transition: transform 550ms ease;
+    }
+
+    .expert-card:hover img,
+    .expert-card:hover .img-placeholder {
+      transform: scale(1.06);
+    }
+
+    .expert-card .body {
+      padding: 24px;
+    }
+
+    .expert-card.no-image .body {
+      padding: 32px 26px;
+    }
+
+    .expert-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      line-height: 1.18;
+    }
+
+    .expert-card p {
+      min-height: 92px;
+      color: rgb(244 240 232 / 0.58);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .process-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      background: rgb(88 199 123 / 0.12);
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .process-icon svg {
+      width: 36px;
+      height: 36px;
+      stroke: currentColor;
+    }
+
+    .process-icon img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+
+    .check-icon {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      place-items: center;
+      border-radius: 50%;
+      background: rgb(88 199 123 / 0.14);
+      color: var(--orange);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .process-number {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 20px;
+      color: var(--orange);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .img-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        repeating-linear-gradient(45deg, rgb(244 240 232 / 0.05) 0 2px, transparent 2px 14px),
+        linear-gradient(135deg, rgb(244 240 232 / 0.09), rgb(244 240 232 / 0.02));
+    }
+
+    .img-placeholder span {
+      max-width: 82%;
+      padding: 9px 14px;
+      border: 1px solid rgb(244 240 232 / 0.22);
+      border-radius: 999px;
+      background: rgb(2 31 28 / 0.35);
+      color: rgb(244 240 232 / 0.62);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      word-break: break-all;
+    }
+
+    .img-placeholder.on-light {
+      background:
+        repeating-linear-gradient(45deg, rgb(2 31 28 / 0.04) 0 2px, transparent 2px 14px),
+        linear-gradient(135deg, rgb(2 31 28 / 0.06), rgb(2 31 28 / 0.015));
+    }
+
+    .img-placeholder.on-light span {
+      border-color: rgb(2 31 28 / 0.15);
+      background: rgb(244 240 232 / 0.9);
+      color: rgb(2 31 28 / 0.58);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-tile {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      background: var(--card-green);
+      transition: transform 250ms ease, border-color 250ms ease;
+    }
+
+    .service-tile:hover {
+      transform: translateY(-4px);
+      border-color: rgb(244 240 232 / 0.32);
+    }
+
+    .service-copy {
+      display: flex;
+      height: 100%;
+      min-height: 430px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 52px);
+    }
+
+    .service-copy h3,
+    .overlay-card h3 {
+      max-width: 620px;
+      font-size: clamp(1.65rem, 2.55vw, 3rem);
+      font-weight: 800;
+      line-height: 1.02;
+    }
+
+    .service-copy p,
+    .overlay-card p {
+      max-width: 600px;
+      margin-top: 20px;
+      color: var(--muted-light);
+      line-height: 1.75;
+    }
+
+    .service-tile.light {
+      border-color: var(--line-dark);
+      background: var(--soft-grey);
+      color: var(--near-black);
+    }
+
+    .service-tile.light p {
+      color: var(--muted-dark);
+    }
+
+    .service-image img,
+    .service-image .img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      object-fit: cover;
+      filter: saturate(1.22) contrast(1.04) brightness(0.82);
+      transition: transform 650ms ease;
+    }
+
+    .service-tile:hover .service-image img,
+    .service-tile:hover .service-image .img-placeholder {
+      transform: scale(1.05);
+    }
+
+    .service-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgb(12 59 56 / 0.02) 0%, rgb(8 55 52 / 0.38) 58%, rgb(2 31 28 / 0.94) 100%);
+    }
+
+    .service-tile.diagonal img,
+    .service-tile.diagonal .img-placeholder {
+      clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .service-tile.diagonal::after {
+      clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .overlay-card {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1;
+    }
+
+    .image-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 0.86fr 1fr;
+      min-height: 420px;
+      background: var(--near-black);
+    }
+
+    .strip-item {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+
+    .strip-item img,
+    .strip-item .img-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.26) contrast(1.08) brightness(0.82);
+      transition: transform 650ms ease, filter 650ms ease;
+    }
+
+    .strip-item:hover img,
+    .strip-item:hover .img-placeholder {
+      transform: scale(1.055);
+      filter: saturate(1.38) contrast(1.1) brightness(0.65);
+    }
+
+    .strip-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent, rgb(2 31 28 / 0.62));
+    }
+
+    .caption {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      left: 24px;
+      z-index: 1;
+      color: var(--paper);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      line-height: 1.35;
+      text-transform: uppercase;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: white;
+      transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgb(12 59 56 / 0.22);
+      box-shadow: 0 24px 70px rgb(2 31 28 / 0.12);
+    }
+
+    .project-card .image {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .project-card img,
+    .project-card .img-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.15) contrast(1.03);
+      transition: transform 550ms ease;
+    }
+
+    .project-card:hover img,
+    .project-card:hover .img-placeholder {
+      transform: scale(1.055);
+    }
+
+    .project-card .body {
+      padding: 22px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .category {
+      color: var(--emerald);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgb(88 199 123 / 0.36);
+      border-radius: 999px;
+      background: rgb(88 199 123 / 0.12);
+      padding: 5px 10px;
+      color: var(--near-black);
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      color: var(--near-black);
+      font-size: 1.16rem;
+      line-height: 1.2;
+    }
+
+    .project-card p {
+      margin-top: 12px;
+      color: var(--muted-dark);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .card-features {
+      display: grid;
+      gap: 9px;
+      margin-top: 16px;
+      list-style: none;
+    }
+
+    .card-features li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      color: var(--muted-dark);
+      font-size: 0.87rem;
+      line-height: 1.5;
+    }
+
+    .card-features li::before {
+      content: "✓";
+      flex-shrink: 0;
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    /* ── Flip Cards (What to Grow) ─────────────────────────── */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .flip-card {
+      perspective: 900px;
+      height: 260px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 560ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* Front face */
+    .flip-front {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0;
+      border: 1px solid var(--line-light);
+      background: var(--card-green);
+      padding: 28px 24px;
+      transition: border-color 250ms ease;
+    }
+
+    .flip-card:hover .flip-front {
+      border-color: rgb(244 240 232 / 0.32);
+    }
+
+    .flip-front-icon {
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .flip-front h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--paper);
+    }
+
+    .flip-front p {
+      margin-top: 8px;
+      color: rgb(244 240 232 / 0.56);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .flip-front-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      color: var(--orange);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.72;
+    }
+
+    /* Back face */
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--near-black);
+      border: 1px solid rgb(88 199 123 / 0.28);
+    }
+
+    .flip-back-img {
+      width: 100%;
+      height: 60%;
+      object-fit: cover;
+      filter: saturate(1.2) contrast(1.06) brightness(0.8);
+    }
+
+    .flip-back-img-placeholder {
+      width: 100%;
+      height: 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        repeating-linear-gradient(45deg, rgb(88 199 123 / 0.06) 0 2px, transparent 2px 14px),
+        linear-gradient(135deg, rgb(88 199 123 / 0.1), rgb(88 199 123 / 0.03));
+      border-bottom: 1px solid rgb(88 199 123 / 0.18);
+    }
+
+    .flip-back-img-placeholder span {
+      padding: 7px 14px;
+      border: 1px solid rgb(88 199 123 / 0.3);
+      border-radius: 999px;
+      background: rgb(2 31 28 / 0.5);
+      color: var(--orange);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .flip-back-body {
+      padding: 18px 20px;
+    }
+
+    .flip-back-body h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .flip-back-body p {
+      margin-top: 6px;
+      color: rgb(244 240 232 / 0.62);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1180px) {
+      .flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flip-card {
+        height: 240px;
+      }
+    }
+
+    /* ── Grow Ribbon — immersive infinite gallery ── */
+    .grow-ribbon-wrap {
+      overflow: hidden;
+      width: 100%;
+      padding: 36px 0 44px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+    }
+
+    .grow-ribbon {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .grow-card {
+      position: relative;
+      width: 310px;
+      height: 420px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: box-shadow 500ms ease;
+    }
+
+    .grow-card:hover {
+      box-shadow: 0 24px 64px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(88 199 123 / 0.25);
+    }
+
+    .grow-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1);
+      transition: transform 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  filter 800ms ease;
+      filter: brightness(0.78) saturate(1.1);
+    }
+
+    .grow-card:hover img {
+      transform: scale(1.08);
+      filter: brightness(1.0) saturate(1.35);
+    }
+
+    .grow-card-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 0 22px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(
+        to top,
+        rgb(0 0 0 / 0.88) 0%,
+        rgb(0 0 0 / 0.38) 45%,
+        transparent 100%
+      );
+      transform: translateY(8px);
+      transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  opacity 500ms ease;
+      opacity: 0.84;
+    }
+
+    .grow-card:hover .grow-card-overlay {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .grow-card-overlay h3 {
+      color: rgb(244 240 232);
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0;
+    }
+
+    .grow-card-overlay p {
+      color: rgb(244 240 232 / 0.68);
+      font-size: 0.82rem;
+      margin-top: 5px;
+      line-height: 1.45;
+      transform: translateY(4px);
+      transition: transform 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94) 40ms,
+                  opacity 500ms ease 40ms;
+      opacity: 0;
+    }
+
+    .grow-card:hover .grow-card-overlay p {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 560px) {
+      .grow-card {
+        width: 240px;
+        height: 320px;
+      }
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 14px;
+      max-width: 900px;
+    }
+
+    .faq-item {
+      overflow: hidden;
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius);
+      background: white;
+    }
+
+    .faq-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 26px;
+      cursor: pointer;
+      list-style: none;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--near-black);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item .faq-icon {
+      display: grid;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid var(--line-dark);
+      border-radius: 50%;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 220ms ease;
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-item .faq-answer {
+      max-width: 720px;
+      padding: 0 26px 24px;
+      color: var(--muted-dark);
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 28px;
+    }
+
+    .contact-photo {
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+    }
+
+    .contact-photo img,
+    .contact-photo .img-placeholder {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      filter: saturate(1.15) contrast(1.04) brightness(0.88);
+    }
+
+    .contact-info-item {
+      display: grid;
+      gap: 6px;
+    }
+
+    .process-head {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(32px, 5vw, 64px);
+      align-items: end;
+      margin-bottom: 46px;
+    }
+
+    .process-head .section-head {
+      margin-bottom: 0;
+    }
+
+    .process-photo {
+      overflow: hidden;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+    }
+
+    .process-photo img,
+    .process-photo .img-placeholder {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      filter: saturate(1.22) contrast(1.06) brightness(0.83);
+    }
+
+    .contact-info-item h3 {
+      color: rgb(244 240 232 / 0.42);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .contact-info-item a,
+    .contact-info-item span {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 16px;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      background: rgb(244 240 232 / 0.045);
+      padding: clamp(24px, 4vw, 40px);
+      backdrop-filter: blur(18px);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      color: rgb(244 240 232 / 0.55);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgb(244 240 232 / 0.18);
+      border-radius: 12px;
+      background: rgb(2 31 28 / 0.35);
+      color: var(--paper);
+      padding: 13px 16px;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.94rem;
+      transition: border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .field select {
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, rgb(244 240 232 / 0.6) 50%),
+        linear-gradient(135deg, rgb(244 240 232 / 0.6) 50%, transparent 50%);
+      background-position: calc(100% - 21px) 50%, calc(100% - 16px) 50%;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+      cursor: pointer;
+    }
+
+    .field select option {
+      background: var(--near-black);
+      color: var(--paper);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--orange);
+      background-color: rgb(2 31 28 / 0.55);
+      box-shadow: 0 0 0 3px rgb(88 199 123 / 0.32);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgb(244 240 232 / 0.32);
+    }
+
+    .contact-form .btn {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .cta-section {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 20%, rgb(88 199 123 / 0.16), transparent 26%),
+        linear-gradient(135deg, var(--dark-green), var(--near-black));
+      color: var(--paper);
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: end;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius);
+      background: rgb(244 240 232 / 0.045);
+      padding: clamp(30px, 6vw, 72px);
+    }
+
+    .cta-box h2 {
+      max-width: 850px;
+      font-size: clamp(2.3rem, 5vw, 5.7rem);
+      font-weight: 800;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .cta-box p {
+      max-width: 540px;
+      color: var(--muted-light);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .footer {
+      position: relative;
+      overflow: hidden;
+      background: var(--near-black);
+      color: var(--paper);
+      padding: 80px 0 34px;
+    }
+
+    .footer-watermark {
+      position: absolute;
+      right: -0.08em;
+      bottom: -0.18em;
+      color: rgb(244 240 232 / 0.035);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(7rem, 24vw, 25rem);
+      font-weight: 900;
+      line-height: 0.8;
+      pointer-events: none;
+    }
+
+    .footer-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr 0.65fr;
+      gap: 48px;
+      padding-bottom: 70px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      width: fit-content;
+      margin-bottom: 36px;
+      padding: 14px 0;
+    }
+
+    .footer-logo .brand-logo {
+      height: 110px;
+    }
+
+    .footer h2 {
+      max-width: 640px;
+      margin-bottom: 32px;
+      font-size: clamp(2rem, 4vw, 4.6rem);
+      font-weight: 800;
+      line-height: 0.98;
+      text-transform: uppercase;
+    }
+
+    .footer-contact {
+      display: grid;
+      gap: 9px;
+      color: rgb(244 240 232 / 0.64);
+      font-size: 0.95rem;
+    }
+
+    .footer-col h3 {
+      margin-bottom: 18px;
+      color: rgb(244 240 232 / 0.42);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .footer-col a {
+      display: block;
+      width: fit-content;
+      margin-bottom: 12px;
+      color: rgb(244 240 232 / 0.72);
+      font-size: 0.95rem;
+      transition: color 180ms ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--orange);
+    }
+
+    .footer-bottom {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 1px solid var(--line-light);
+      padding-top: 24px;
+      color: rgb(244 240 232 / 0.45);
+      font-size: 0.82rem;
+    }
+
+    .reveal {
+      transform: translateY(22px);
+      opacity: 0;
+      transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 680ms ease;
+    }
+
+    .reveal.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 1ms !important;
+      }
+
+      .reveal {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .header-action {
+        display: none;
+      }
+
+      .header-inner {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .main-nav {
+        justify-self: center;
+      }
+
+      .hero-bottom {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pilot-card {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+      }
+
+      .pilot-card img,
+      .pilot-card .img-placeholder {
+        height: 100%;
+        min-height: 170px;
+      }
+
+      .expertise-grid,
+      .expertise-grid.cols-4,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .shell {
+        width: min(calc(100% - 32px), var(--max));
+      }
+
+      .site-header {
+        padding: 14px 0;
+      }
+
+      .main-nav,
+      .header-action {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .mobile-panel {
+        position: fixed;
+        inset: 76px 16px auto;
+        z-index: 19;
+        display: grid;
+        gap: 8px;
+        visibility: hidden;
+        transform: translateY(-12px);
+        opacity: 0;
+        border: 1px solid var(--line-light);
+        border-radius: var(--radius);
+        background: rgb(2 31 28 / 0.96);
+        padding: 16px;
+        box-shadow: 0 22px 80px rgb(0 0 0 / 0.35);
+        transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+      }
+
+      body.nav-open .mobile-panel {
+        visibility: visible;
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .mobile-panel a {
+        border-radius: 12px;
+        padding: 15px 14px;
+        color: var(--paper);
+        font-family: "Space Grotesk", system-ui, sans-serif;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .mobile-panel a:hover {
+        background: rgb(244 240 232 / 0.08);
+      }
+
+      .brand-chip {
+        padding: 7px 14px;
+      }
+
+      .brand-logo {
+        height: 72px;
+      }
+
+      .hero-content {
+        padding-top: 96px;
+      }
+
+      .hero-main {
+        padding-top: 30px;
+      }
+
+      .hero-title {
+        font-size: clamp(3.35rem, 16.8vw, 7.2rem);
+        line-height: 0.9;
+      }
+
+      .hero-bottom,
+      .intro-grid,
+      .services-grid,
+      .cta-box,
+      .contact-grid,
+      .process-head,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-bottom {
+        gap: 26px;
+        padding-bottom: 32px;
+      }
+
+      .pilot-card {
+        display: block;
+      }
+
+      .intro-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line-light);
+        padding-top: 28px;
+        padding-left: 0;
+      }
+
+      .expertise-grid,
+      .expertise-grid.cols-4,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .expert-card p {
+        min-height: auto;
+      }
+
+      .image-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .strip-item {
+        min-height: 300px;
+      }
+
+      .cta-box {
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-title {
+        font-size: clamp(2.85rem, 15.6vw, 5.2rem);
+      }
+
+      .team-pill {
+        align-items: flex-start;
+        border-radius: 18px;
+      }
+
+      .hero-ctas,
+      .cta-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .service-copy,
+      .service-image img,
+      .service-image .img-placeholder,
+      .service-tile {
+        min-height: 360px;
+      }
+
+      .overlay-card {
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        padding: 18px;
+      }
+
+      .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header-sentinel" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand-chip" href="/" aria-label="GreenRak Hydroponics home">
+        <img class="brand-logo" src="/logo%20sans%20background.png" alt="">
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="/" data-en="Home" data-fr="Accueil">Home</a>
+        <a href="#vision" data-en="Our Vision" data-fr="Notre Vision">Our Vision</a>
+        <a href="#solutions" data-en="Solutions" data-fr="Solutions">Solutions</a>
+        <a href="#technology" data-en="Technology" data-fr="Technologie">Technology</a>
+        <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+      </nav>
+      <div class="header-end">
+        <div class="lang-switch" role="group" aria-label="Language / Langue">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <a class="btn orange header-action" href="#contact" data-en="Start a Project" data-fr="Démarrer un Projet">Start a Project</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-panel" id="mobilePanel" aria-label="Mobile navigation">
+    <a href="/" data-en="Home" data-fr="Accueil">Home</a>
+    <a href="#vision" data-en="Our Vision" data-fr="Notre Vision">Our Vision</a>
+    <a href="#solutions" data-en="Solutions" data-fr="Solutions">Solutions</a>
+    <a href="#technology" data-en="Technology" data-fr="Technologie">Technology</a>
+    <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+    <div class="lang-switch" role="group" aria-label="Language / Langue">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="fr">FR</button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true">
+        <video autoplay muted loop playsinline>
+          <source src="/hero-reveal.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="shell hero-content">
+        <div class="hero-main">
+          <div class="team-pill">
+            <span class="avatar-stack" aria-hidden="true"><span>DE</span><span>PR</span><span>SU</span></span>
+            <span data-en="Design &amp; product team" data-fr="Équipe design &amp; produit">Design &amp; product team</span>
+          </div>
+          <h1 class="display hero-title" id="heroTitle">
+            <span data-en="Living Green" data-fr="Vivre en Vert">Living Green</span>
+            <span data-en="by Design" data-fr="par le Design">by Design</span>
+          </h1>
+        </div>
+        <div class="hero-bottom">
+          <div>
+            <p class="eyebrow" data-en="Home Hydroponics / Smart Growing Furniture" data-fr="Hydroponie Domestique / Mobilier de Culture Intelligent">Home Hydroponics / Smart Growing Furniture</p>
+            <h2 class="display hero-kicker" data-en="Smart hydroponic furniture and decorative walls, engineered for everyday homes." data-fr="Du mobilier hydroponique intelligent et des murs décoratifs, conçus pour le quotidien.">Smart hydroponic furniture and decorative walls, engineered for everyday homes.</h2>
+          </div>
+          <div class="hero-copy">
+            <p data-en="GreenRak designs hydroponic cabinets and decorative green walls for your kitchen, living room, and every space in between — fresh herbs and living greenery, grown by discreet technology you never have to think about." data-fr="GreenRak conçoit des armoires hydroponiques et des murs végétaux décoratifs pour votre cuisine, votre salon et tous vos espaces de vie — des herbes fraîches et de la verdure vivante, cultivées par une technologie discrète que vous oubliez.">GreenRak designs hydroponic cabinets and decorative green walls for your kitchen, living room, and every space in between — fresh herbs and living greenery, grown by discreet technology you never have to think about.</p>
+            <div class="hero-ctas">
+              <a class="btn primary" href="#solutions"><span data-en="Explore Our Cabinets" data-fr="Découvrir Nos Armoires">Explore Our Cabinets</span> <span class="mark">-&gt;</span></a>
+              <a class="btn ghost" href="#solutions" data-en="See Home Solutions" data-fr="Voir les Solutions Maison">See Home Solutions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="vision">
+      <div class="shell">
+        <div class="intro-grid reveal">
+          <div>
+            <p class="eyebrow" data-en="Our Vision" data-fr="Notre Vision">Our Vision</p>
+            <h2 class="display" data-en="Living nature, designed into everyday life." data-fr="La nature vivante, intégrée à votre quotidien.">Living nature, designed into everyday life.</h2>
+          </div>
+          <div class="intro-panel">
+            <p data-en="A home with living greenery simply feels better. A green wall softens a room, fresh herbs perfume a kitchen, and watching something grow changes the rhythm of a day. GreenRak exists to bring that quality of life into every home — effortlessly." data-fr="Un foyer avec de la verdure vivante respire mieux. Un mur végétal adoucit une pièce, des herbes fraîches parfument une cuisine, et voir quelque chose pousser change le rythme d'une journée. GreenRak existe pour apporter cette qualité de vie dans chaque foyer — sans effort.">A home with living greenery simply feels better. A green wall softens a room, fresh herbs perfume a kitchen, and watching something grow changes the rhythm of a day. GreenRak exists to bring that quality of life into every home — effortlessly.</p>
+            <p data-en="We approach it as designers and engineers: discreet technology, refined materials, and forms that belong in an elegant interior. Innovation you feel — not machinery you see." data-fr="Nous l'abordons en designers et en ingénieurs : une technologie discrète, des matériaux soignés et des formes qui ont leur place dans un intérieur élégant. Une innovation qui se ressent — pas une machine qui se voit.">We approach it as designers and engineers: discreet technology, refined materials, and forms that belong in an elegant interior. Innovation you feel — not machinery you see.</p>
+            <p data-en="And because the greenery is real, so is the harvest: basil picked while the pasta cooks, mint cut for evening tea. Fresh food, steps from your table — every day of the year." data-fr="Et parce que cette verdure est vivante, la récolte l'est aussi : du basilic cueilli pendant que les pâtes cuisent, de la menthe coupée pour le thé du soir. Une alimentation fraîche, à deux pas de votre table — tous les jours de l'année.">And because the greenery is real, so is the harvest: basil picked while the pasta cooks, mint cut for evening tea. Fresh food, steps from your table — every day of the year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-section" id="solutions">
+      <div class="shell">
+        <div class="section-head dark reveal">
+          <p class="eyebrow dark" data-en="Product Range" data-fr="Gamme de Produits">Product Range</p>
+          <h2 class="display" data-en="Our Solutions" data-fr="Nos Solutions">Our Solutions</h2>
+          <p data-en="Three product families. One promise: living greenery at home, without the effort." data-fr="Trois familles de produits. Une seule promesse : de la verdure vivante chez vous, sans effort.">Three product families. One promise: living greenery at home, without the effort.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="image">
+              <img src="/smart-growing-cabinet.png" alt="Branded GreenRak hydroponic cabinet with integrated LED lighting">
+            </div>
+            <div class="body">
+              <div class="meta-row"><span class="category" data-en="Kitchen &amp; Living Room" data-fr="Cuisine &amp; Salon">Kitchen &amp; Living Room</span><span class="badge" data-en="Best Seller" data-fr="Meilleure Vente">Best Seller</span></div>
+              <h3 class="display" data-en="The Hydroponic Cabinet" data-fr="L'Armoire Hydroponique">The Hydroponic Cabinet</h3>
+              <p data-en="A fully automated indoor garden with the finish of modern furniture — made to live in your kitchen." data-fr="Un potager d'intérieur entièrement automatisé avec la finition d'un meuble moderne — fait pour vivre dans votre cuisine.">A fully automated indoor garden with the finish of modern furniture — made to live in your kitchen.</p>
+              <ul class="card-features">
+                <li data-en="Fully automated" data-fr="Totalement automatisée">Fully automated</li>
+                <li data-en="Harvests all year round" data-fr="Récolte toute l'année">Harvests all year round</li>
+                <li data-en="Very low water consumption" data-fr="Très faible consommation d'eau">Very low water consumption</li>
+                <li data-en="Ideal for the kitchen" data-fr="Idéale pour la cuisine">Ideal for the kitchen</li>
+                <li data-en="Modern design" data-fr="Design moderne">Modern design</li>
+              </ul>
+              <a class="text-link" href="#contact" data-en="View Solution -&gt;" data-fr="Voir la Solution -&gt;">View Solution -&gt;</a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="image">
+              <div class="img-placeholder on-light" role="img" aria-label="Mur végétal GreenRak dans un salon"></div>
+            </div>
+            <div class="body">
+              <div class="meta-row"><span class="category" data-en="Living Room &amp; Hall" data-fr="Salon &amp; Hall">Living Room &amp; Hall</span><span class="badge" data-en="Decorative" data-fr="Décoratif">Decorative</span></div>
+              <h3 class="display" data-en="The Green Wall" data-fr="Le Mur Végétal">The Green Wall</h3>
+              <p data-en="A living picture for your wall — natural décor that looks after itself." data-fr="Un tableau vivant pour votre mur — une décoration naturelle qui s'entretient toute seule.">A living picture for your wall — natural décor that looks after itself.</p>
+              <ul class="card-features">
+                <li data-en="Natural decoration" data-fr="Décoration naturelle">Natural decoration</li>
+                <li data-en="A pure, calming visual presence" data-fr="Purification visuelle de l'espace">A pure, calming visual presence</li>
+                <li data-en="Automatic irrigation" data-fr="Irrigation automatique">Automatic irrigation</li>
+                <li data-en="Low maintenance" data-fr="Faible entretien">Low maintenance</li>
+              </ul>
+              <a class="text-link" href="#contact" data-en="View Solution -&gt;" data-fr="Voir la Solution -&gt;">View Solution -&gt;</a>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="image">
+              <div class="img-placeholder on-light" role="img" aria-label="GreenRak plant capsules, nutrient bottles, and accessories">
+                <span>consumables-capsules-nutrients.webp</span>
+              </div>
+            </div>
+            <div class="body">
+              <div class="meta-row"><span class="category" data-en="Refills" data-fr="Recharges">Refills</span><span class="badge" data-en="Essentials" data-fr="Essentiels">Essentials</span></div>
+              <h3 class="display" data-en="Consumables" data-fr="Les Consommables">Consumables</h3>
+              <p data-en="Everything your system needs to keep growing, season after season." data-fr="Tout ce dont votre système a besoin pour continuer à cultiver, saison après saison.">Everything your system needs to keep growing, season after season.</p>
+              <ul class="card-features">
+                <li data-en="Plant capsules, ready to grow" data-fr="Capsules de plantes prêtes à pousser">Plant capsules, ready to grow</li>
+                <li data-en="Balanced nutrients" data-fr="Nutriments équilibrés">Balanced nutrients</li>
+                <li data-en="Accessories &amp; spare parts" data-fr="Accessoires &amp; pièces de rechange">Accessories &amp; spare parts</li>
+              </ul>
+              <a class="text-link" href="#contact" data-en="View Solution -&gt;" data-fr="Voir la Solution -&gt;">View Solution -&gt;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="where-to-install">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Real Places" data-fr="Des Lieux Réels">Real Places</p>
+          <h2 class="display" data-en="Where to Install It" data-fr="Où l'Installer">Where to Install It</h2>
+          <p data-en="GreenRak builds the growing system — the light, the water, the intelligence. What grows inside is up to you. Here is where it belongs." data-fr="GreenRak fabrique le système de culture — la lumière, l'eau, l'intelligence. Ce qui y pousse, c'est vous qui le choisissez. Voici où il trouve sa place.">GreenRak builds the growing system — the light, the water, the intelligence. What grows inside is up to you. Here is where it belongs.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Kitchen" data-fr="Cuisine">Kitchen</h3>
+              <p data-en="Fresh herbs within arm's reach while you cook — the cabinet takes its place like any modern appliance, only alive." data-fr="Des herbes fraîches à portée de main pendant que vous cuisinez — l'armoire prend sa place comme n'importe quel équipement moderne, en plus vivant.">Fresh herbs within arm's reach while you cook — the cabinet takes its place like any modern appliance, only alive.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Living Room" data-fr="Salon">Living Room</h3>
+              <p data-en="A green wall as the centrepiece of the room — living, calming, natural décor." data-fr="Un mur végétal comme pièce maîtresse — une décoration vivante, apaisante et naturelle.">A green wall as the centrepiece of the room — living, calming, natural décor.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Hall" data-fr="Hall">Hall</h3>
+              <p data-en="A living first impression from the moment the door opens." data-fr="Une première impression vivante dès la porte franchie.">A living first impression from the moment the door opens.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Restaurant" data-fr="Restaurant">Restaurant</h3>
+              <p data-en="Herbs cut in front of the guests and greenery that dresses the dining room." data-fr="Des herbes coupées devant les convives et une verdure qui habille la salle.">Herbs cut in front of the guests and greenery that dresses the dining room.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Hotel" data-fr="Hôtel">Hotel</h3>
+              <p data-en="Lobbies and lounges with a vegetal, premium, memorable presence." data-fr="Des halls et des salons avec une présence végétale, premium et mémorable.">Lobbies and lounges with a vegetal, premium, memorable presence.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Office" data-fr="Bureau">Office</h3>
+              <p data-en="A calmer, greener workspace — reception, meeting rooms, and breakout areas." data-fr="Un espace de travail plus calme et plus vert — accueil, salles de réunion et espaces de pause.">A calmer, greener workspace — reception, meeting rooms, and breakout areas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-section" id="why-greenrak">
+      <div class="shell">
+        <div class="section-head dark reveal">
+          <p class="eyebrow dark" data-en="Why GreenRak" data-fr="Pourquoi GreenRak">Why GreenRak</p>
+          <h2 class="display" data-en="Why GreenRak" data-fr="Pourquoi GreenRak">Why GreenRak</h2>
+          <p data-en="Four principles behind every piece we build." data-fr="Quatre principes derrière chaque pièce que nous fabriquons.">Four principles behind every piece we build.</p>
+        </div>
+        <div class="expertise-grid cols-4">
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Thoughtful Design" data-fr="Design Réfléchi">Thoughtful Design</h3>
+              <p data-en="Every cabinet and wall panel is designed to belong in a home, not hide in a garage." data-fr="Chaque armoire et panneau mural est pensé pour trouver sa place dans un foyer, pas pour se cacher dans un garage.">Every cabinet and wall panel is designed to belong in a home, not hide in a garage.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Effortless Automation" data-fr="Automatisation sans Effort">Effortless Automation</h3>
+              <p data-en="Lighting, dosing, and watering run themselves — check in when you want to, not because you have to." data-fr="Éclairage, dosage et arrosage se gèrent seuls — intervenez quand vous le souhaitez, pas parce que vous y êtes obligé.">Lighting, dosing, and watering run themselves — check in when you want to, not because you have to.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Space-Smart" data-fr="Optimisé pour l'Espace">Space-Smart</h3>
+              <p data-en="Built for real rooms, not showroom floor plans — compact, wall-mounted, and modular footprints." data-fr="Conçu pour de vraies pièces, pas des plans de showroom — encombrement compact, mural et modulaire.">Built for real rooms, not showroom floor plans — compact, wall-mounted, and modular footprints.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <h3 class="display" data-en="Sustainable Living" data-fr="Habitat Durable">Sustainable Living</h3>
+              <p data-en="Closed-loop water and nutrient cycles, so daily use costs less and wastes less." data-fr="Des cycles d'eau et de nutriments en circuit fermé, pour un usage quotidien qui coûte moins et gaspille moins.">Closed-loop water and nutrient cycles, so daily use costs less and wastes less.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="technology">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Inside Every System" data-fr="À l'Intérieur de Chaque Système">Inside Every System</p>
+          <h2 class="display" data-en="Core Technologies" data-fr="Technologies Clés">Core Technologies</h2>
+          <p data-en="Five technologies working quietly together, so the system runs itself — and you enjoy the result." data-fr="Cinq technologies qui travaillent discrètement ensemble, pour un système qui se gère seul — et un résultat dont vous profitez.">Five technologies working quietly together, so the system runs itself — and you enjoy the result.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Automatic Control" data-fr="Contrôle Automatique">Automatic Control</h3>
+              <p data-en="The system manages itself — cycles, dosing, and adjustments happen day and night, without you." data-fr="Le système se gère seul — cycles, dosage et ajustements se font jour et nuit, sans vous.">The system manages itself — cycles, dosing, and adjustments happen day and night, without you.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Light Management" data-fr="Gestion de la Lumière">Light Management</h3>
+              <p data-en="Calibrated LED lighting gives each plant exactly the spectrum and the hours it needs." data-fr="Un éclairage LED calibré donne à chaque plante exactement le spectre et les heures dont elle a besoin.">Calibrated LED lighting gives each plant exactly the spectrum and the hours it needs.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Water Management" data-fr="Gestion de l'Eau">Water Management</h3>
+              <p data-en="A closed water loop feeds the plants and recirculates — a fraction of what a garden uses." data-fr="Un circuit d'eau fermé nourrit les plantes et recircule — une fraction de ce qu'un jardin consomme.">A closed water loop feeds the plants and recirculates — a fraction of what a garden uses.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Smart Monitoring" data-fr="Surveillance Intelligente">Smart Monitoring</h3>
+              <p data-en="Sensors watch over every plant and alert you from your phone when the system needs anything." data-fr="Des capteurs veillent sur chaque plante et vous alertent depuis votre téléphone dès que le système a besoin de quelque chose.">Sensors watch over every plant and alert you from your phone when the system needs anything.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Artificial Intelligence" data-fr="Intelligence Artificielle">Artificial Intelligence</h3>
+              <p data-en="Intelligence that learns your plants' needs and refines growing conditions over time." data-fr="Une intelligence qui apprend les besoins de vos plantes et affine les conditions de culture au fil du temps.">Intelligence that learns your plants' needs and refines growing conditions over time.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section dark-section" id="what-to-grow">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="From System to Plate" data-fr="Du Système à l'Assiette">From System to Plate</p>
+          <h2 class="display" data-en="What Can You Grow?" data-fr="Que Peut-On Cultiver ?">What Can You Grow?</h2>
+          <p data-en="Everything fresh a kitchen loves — grown steps away from where it's used." data-fr="Tout ce qu'une cuisine aime de frais — cultivé à deux pas de là où on l'utilise.">Everything fresh a kitchen loves — grown steps away from where it's used.</p>
+        </div>
+      </div><!-- /shell -->
+      <div class="grow-ribbon-wrap">
+        <div class="grow-ribbon" id="growRibbon">
+
+          <!-- ── 8 originals ── -->
+          <article class="grow-card">
+            <img src="/herbes aromatique.png" alt="Herbes aromatiques cultivées en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Aromatic Herbs" data-fr="Herbes Aromatiques">Aromatic Herbs</h3>
+              <p data-en="Thyme, chives, coriander, rosemary" data-fr="Thym, ciboulette, coriandre, romarin">Thyme, chives, coriander, rosemary</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/legumes-feuilles.jpg" alt="Légumes-feuilles en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Leafy Vegetables" data-fr="Légumes-Feuilles">Leafy Vegetables</h3>
+              <p data-en="Spinach, chard, kale" data-fr="Épinards, blettes, kale">Spinach, chard, kale</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/micropousses.jpg" alt="Micro-pousses en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Micro-Greens" data-fr="Micro-Pousses">Micro-Greens</h3>
+              <p data-en="Harvested in days, packed with flavour" data-fr="Récoltées en quelques jours, intenses en goût">Harvested in days, packed with flavour</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/salades.jpg" alt="Salades fraîches en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Salads" data-fr="Salades">Salads</h3>
+              <p data-en="Lettuce, rocket, lamb's lettuce" data-fr="Laitue, roquette, mâche">Lettuce, rocket, lamb's lettuce</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/menthe.jpg" alt="Menthe cultivée en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Mint" data-fr="Menthe">Mint</h3>
+              <p data-en="Tea, desserts, fresh drinks" data-fr="Thé, desserts, boissons fraîches">Tea, desserts, fresh drinks</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/persil.jpg" alt="Persil cultivé en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Parsley" data-fr="Persil">Parsley</h3>
+              <p data-en="Flat or curly, always within reach" data-fr="Plat ou frisé, toujours à portée">Flat or curly, always within reach</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/basilic.jpg" alt="Basilic cultivé en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Basil" data-fr="Basilic">Basil</h3>
+              <p data-en="Fragrant, generous, year-round" data-fr="Parfumé, généreux, toute l'année">Fragrant, generous, year-round</p>
+            </div>
+          </article>
+          <article class="grow-card">
+            <img src="/fleurs adaptés.png" alt="Fleurs adaptées cultivées en hydroponie">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Adapted Flowers" data-fr="Fleurs Adaptées">Adapted Flowers</h3>
+              <p data-en="Edible and decorative varieties" data-fr="Variétés comestibles et décoratives">Variétés comestibles et décoratives</p>
+            </div>
+          </article>
+
+          <!-- ── 8 clones for seamless loop ── -->
+          <article class="grow-card" aria-hidden="true">
+            <img src="/herbes aromatique.png" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Aromatic Herbs" data-fr="Herbes Aromatiques">Aromatic Herbs</h3>
+              <p data-en="Thyme, chives, coriander, rosemary" data-fr="Thym, ciboulette, coriandre, romarin">Thyme, chives, coriander, rosemary</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/legumes-feuilles.jpg" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Leafy Vegetables" data-fr="Légumes-Feuilles">Leafy Vegetables</h3>
+              <p data-en="Spinach, chard, kale" data-fr="Épinards, blettes, kale">Spinach, chard, kale</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/micropousses.jpg" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Micro-Greens" data-fr="Micro-Pousses">Micro-Greens</h3>
+              <p data-en="Harvested in days, packed with flavour" data-fr="Récoltées en quelques jours, intenses en goût">Harvested in days, packed with flavour</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/salades.jpg" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Salads" data-fr="Salades">Salads</h3>
+              <p data-en="Lettuce, rocket, lamb's lettuce" data-fr="Laitue, roquette, mâche">Lettuce, rocket, lamb's lettuce</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/menthe.jpg" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Mint" data-fr="Menthe">Mint</h3>
+              <p data-en="Tea, desserts, fresh drinks" data-fr="Thé, desserts, boissons fraîches">Tea, desserts, fresh drinks</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/persil.jpg" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Parsley" data-fr="Persil">Parsley</h3>
+              <p data-en="Flat or curly, always within reach" data-fr="Plat ou frisé, toujours à portée">Flat or curly, always within reach</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/basilic.jpg" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Basil" data-fr="Basilic">Basil</h3>
+              <p data-en="Fragrant, generous, year-round" data-fr="Parfumé, généreux, toute l'année">Fragrant, generous, year-round</p>
+            </div>
+          </article>
+          <article class="grow-card" aria-hidden="true">
+            <img src="/fleurs adaptés.png" alt="">
+            <div class="grow-card-overlay">
+              <h3 class="display" data-en="Adapted Flowers" data-fr="Fleurs Adaptées">Adapted Flowers</h3>
+              <p data-en="Edible and decorative varieties" data-fr="Variétés comestibles et décoratives">Variétés comestibles et décoratives</p>
+            </div>
+          </article>
+
+        </div>
+      </div><!-- /grow-ribbon-wrap -->
+      <div class="shell">
+        <p class="section-note reveal" data-en="Not every plant is suited to hydroponic growing — root vegetables and large fruit trees, for example, are not compatible. Our team helps you choose the right varieties for your system." data-fr="Toutes les plantes ne sont pas adaptées à la culture hydroponique — les légumes-racines ou les grands arbres fruitiers, par exemple, ne sont pas compatibles. Notre équipe vous aide à choisir les bonnes variétés pour votre système.">Not every plant is suited to hydroponic growing — root vegetables and large fruit trees, for example, are not compatible. Our team helps you choose the right varieties for your system.</p>
+      </div>
+    </section>
+
+    <section class="section light-section" id="maintenance">
+      <div class="shell">
+        <div class="section-head dark reveal">
+          <p class="eyebrow dark" data-en="Simple by Design" data-fr="Simple par Conception">Simple by Design</p>
+          <h2 class="display" data-en="Minimal Maintenance" data-fr="Un Entretien Minimal">Minimal Maintenance</h2>
+          <p data-en="A few minutes every few weeks. The system takes care of the rest." data-fr="Quelques minutes toutes les quelques semaines. Le système s'occupe du reste.">A few minutes every few weeks. The system takes care of the rest.</p>
+        </div>
+        <div class="expertise-grid cols-4">
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Water Refill" data-fr="Remplissage d'Eau">Water Refill</h3>
+              <p data-en="Top up the reservoir every 2 to 3 weeks — the system tells you when." data-fr="Faites l'appoint du réservoir toutes les 2 à 3 semaines — le système vous prévient.">Top up the reservoir every 2 to 3 weeks — the system tells you when.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Nutrients" data-fr="Nutriments">Nutrients</h3>
+              <p data-en="Add nutrients when prompted — a gesture of a few seconds." data-fr="Ajoutez les nutriments quand on vous le demande — un geste de quelques secondes.">Add nutrients when prompted — a gesture of a few seconds.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Simple Cleaning" data-fr="Nettoyage Simple">Simple Cleaning</h3>
+              <p data-en="A quick wipe-down between growing cycles keeps everything fresh." data-fr="Un nettoyage rapide entre deux cycles de culture, et tout reste impeccable.">A quick wipe-down between growing cycles keeps everything fresh.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="check-icon" aria-hidden="true">✓</div>
+              <h3 class="display" data-en="Capsule Replacement" data-fr="Remplacement des Capsules">Capsule Replacement</h3>
+              <p data-en="Swap in new plant capsules and a new cycle begins on its own." data-fr="Insérez de nouvelles capsules de plantes et un nouveau cycle démarre tout seul.">Swap in new plant capsules and a new cycle begins on its own.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="process">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="How We Work" data-fr="Notre Méthode">How We Work</p>
+          <h2 class="display" data-en="Our Process" data-fr="Notre Processus">Our Process</h2>
+          <p data-en="From first conversation to a working system in your home, in six steps." data-fr="De la première conversation à un système opérationnel chez vous, en six étapes.">From first conversation to a working system in your home, in six steps.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="process-icon">
+                <img src="/icons/1d8abf5c-5dc3-40b3-8194-598e1a90228d (1).png" alt="Consultation icon">
+              </div>
+              <span class="process-number display">01</span>
+              <h3 class="display" data-en="Consultation" data-fr="Consultation">Consultation</h3>
+              <p data-en="We start with your space, your rooms, and what you actually want to grow." data-fr="Nous partons de votre espace, de vos pièces et de ce que vous voulez réellement cultiver.">We start with your space, your rooms, and what you actually want to grow.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="process-icon">
+                <img src="/icons/afe920f9-03d0-402b-bb1c-129bbef3c422 (1).png" alt="Research icon">
+              </div>
+              <span class="process-number display">02</span>
+              <h3 class="display" data-en="Research" data-fr="Recherche">Research</h3>
+              <p data-en="Plant selection, light requirements, and space constraints are mapped before anything ships." data-fr="Le choix des plantes, les besoins en lumière et les contraintes d'espace sont étudiés avant toute expédition.">Plant selection, light requirements, and space constraints are mapped before anything ships.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="process-icon">
+                <img src="/icons/80afc365-bac9-4ed4-9312-66448eface97 (1).png" alt="Design icon">
+              </div>
+              <span class="process-number display">03</span>
+              <h3 class="display" data-en="Design" data-fr="Conception">Design</h3>
+              <p data-en="Your cabinet, wall, or furniture piece is configured around your room's layout and light." data-fr="Votre armoire, mur ou meuble est configuré selon l'agencement et la lumière de votre pièce.">Your cabinet, wall, or furniture piece is configured around your room's layout and light.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="process-icon">
+                <img src="/icons/d5c738cb-cfd3-460e-9dd8-135d3ee3f9de (1).png" alt="Engineering icon">
+              </div>
+              <span class="process-number display">04</span>
+              <h3 class="display" data-en="Engineering" data-fr="Ingénierie">Engineering</h3>
+              <p data-en="Every unit is built to spec — no generic, one-size-fits-all kits." data-fr="Chaque unité est fabriquée sur mesure — pas de kit générique universel.">Every unit is built to spec — no generic, one-size-fits-all kits.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="process-icon">
+                <img src="/icons/7a3e2020-748a-44ca-9795-d57ddeef0033 (1).png" alt="Installation icon">
+              </div>
+              <span class="process-number display">05</span>
+              <h3 class="display" data-en="Installation" data-fr="Installation">Installation</h3>
+              <p data-en="We deliver, install, and calibrate the system in your home, ready to use." data-fr="Nous livrons, installons et calibrons le système chez vous, prêt à l'emploi.">We deliver, install, and calibrate the system in your home, ready to use.</p>
+            </div>
+          </article>
+          <article class="expert-card no-image reveal">
+            <div class="body">
+              <div class="process-icon">
+                <img src="/icons/dd0dbb8d-d40f-4f6c-9580-9f2cfa3991a5 (1).png" alt="Support icon">
+              </div>
+              <span class="process-number display">06</span>
+              <h3 class="display" data-en="Support" data-fr="Support">Support</h3>
+              <p data-en="Ongoing app support, refill kits, and maintenance keep it running long-term." data-fr="Un support via application, des kits de recharge et une maintenance continue assurent son fonctionnement sur le long terme.">Ongoing app support, refill kits, and maintenance keep it running long-term.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light-section" id="faq">
+      <div class="shell">
+        <div class="section-head dark reveal">
+          <p class="eyebrow dark" data-en="Questions" data-fr="Questions">Questions</p>
+          <h2 class="display" data-en="Frequently Asked Questions" data-fr="Questions Fréquentes">Frequently Asked Questions</h2>
+          <p data-en="Everything you need to know before bringing GreenRak home." data-fr="Tout ce qu'il faut savoir avant d'installer GreenRak chez vous.">Everything you need to know before bringing GreenRak home.</p>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary><span data-en="How does installation work?" data-fr="Comment se passe l'installation ?">How does installation work?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="We deliver, install, and calibrate the system in your home. A countertop cabinet is up and running in under an hour; green walls and built-in units are scheduled and installed by our team." data-fr="Nous livrons, installons et calibrons le système chez vous. Une armoire de plan de travail est opérationnelle en moins d'une heure ; les murs végétaux et les unités encastrées sont planifiés et installés par notre équipe.">We deliver, install, and calibrate the system in your home. A countertop cabinet is up and running in under an hour; green walls and built-in units are scheduled and installed by our team.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-en="Is it really automatic?" data-fr="Est-ce vraiment automatique ?">Is it really automatic?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="Yes. Lighting, watering, and nutrient dosing run themselves, day and night. The app only notifies you when the system actually needs something from you." data-fr="Oui. L'éclairage, l'arrosage et le dosage des nutriments se gèrent seuls, jour et nuit. L'application ne vous notifie que lorsque le système a réellement besoin de vous.">Yes. Lighting, watering, and nutrient dosing run themselves, day and night. The app only notifies you when the system actually needs something from you.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-en="How much maintenance is required?" data-fr="Quel entretien est nécessaire ?">How much maintenance is required?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="Refill the water every 2 to 3 weeks, add nutrients when prompted, replace the plant capsules between cycles, and give it a simple clean from time to time. That's all." data-fr="Remplissez l'eau toutes les 2 à 3 semaines, ajoutez les nutriments quand l'application vous le demande, remplacez les capsules entre deux cycles et faites un nettoyage simple de temps en temps. C'est tout.">Refill the water every 2 to 3 weeks, add nutrients when prompted, replace the plant capsules between cycles, and give it a simple clean from time to time. That's all.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-en="How much water and electricity does it use?" data-fr="Combien consomme-t-il en eau et en électricité ?">How much water and electricity does it use?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="Very little. The closed water loop uses up to 90% less water than growing in soil, and the LED lighting is engineered for low consumption — comparable to an everyday household appliance." data-fr="Très peu. Le circuit d'eau fermé consomme jusqu'à 90 % d'eau en moins qu'une culture en terre, et l'éclairage LED est conçu pour une faible consommation — comparable à un appareil électroménager du quotidien.">Very little. The closed water loop uses up to 90% less water than growing in soil, and the LED lighting is engineered for low consumption — comparable to an everyday household appliance.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-en="Which plants can I grow?" data-fr="Quelles plantes puis-je cultiver ?">Which plants can I grow?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="Aromatic herbs, salads, leafy vegetables, micro-greens, and adapted flowers all thrive. Some plants — root vegetables, for example — aren't compatible; our team helps you choose the right varieties." data-fr="Les herbes aromatiques, les salades, les légumes-feuilles, les micro-pousses et les fleurs adaptées s'y épanouissent. Certaines plantes — les légumes-racines, par exemple — ne sont pas compatibles ; notre équipe vous aide à choisir les bonnes variétés.">Aromatic herbs, salads, leafy vegetables, micro-greens, and adapted flowers all thrive. Some plants — root vegetables, for example — aren't compatible; our team helps you choose the right varieties.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-en="How long does a system last?" data-fr="Quelle est la durée de vie d'un système ?">How long does a system last?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="Our systems are built like furniture: durable materials, long-life LED lighting, and replaceable parts. Only the consumables — capsules and nutrients — are renewed as you grow." data-fr="Nos systèmes sont construits comme du mobilier : matériaux durables, éclairage LED longue durée et pièces remplaçables. Seuls les consommables — capsules et nutriments — se renouvellent au fil des cultures.">Our systems are built like furniture: durable materials, long-life LED lighting, and replaceable parts. Only the consumables — capsules and nutrients — are renewed as you grow.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-en="Is there a warranty?" data-fr="Y a-t-il une garantie ?">Is there a warranty?</span><span class="faq-icon">+</span></summary>
+            <div class="faq-answer" data-en="Yes. Every GreenRak system is covered by a manufacturer's warranty, with support and spare parts available throughout its life." data-fr="Oui. Chaque système GreenRak est couvert par une garantie constructeur, avec un support et des pièces de rechange disponibles tout au long de sa vie.">Yes. Every GreenRak system is covered by a manufacturer's warranty, with support and spare parts available throughout its life.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="shell">
+        <div class="cta-box reveal">
+          <div>
+            <p class="eyebrow" data-en="Start Building" data-fr="Commencer à Construire">Start Building</p>
+            <h2 class="display" data-en="Ready to bring living greenery home?" data-fr="Prêt à ramener de la verdure vivante chez vous ?">Ready to bring living greenery home?</h2>
+          </div>
+          <div>
+            <p data-en="From a single countertop cabinet to a full room installation — talk to our team about your space." data-fr="D'une simple armoire de plan de travail à une installation complète de pièce — parlez à notre équipe de votre espace.">From a single countertop cabinet to a full room installation — talk to our team about your space.</p>
+            <div class="cta-actions">
+              <a class="btn primary" href="mailto:hello@greenrak.com"><span data-en="Start a Project" data-fr="Démarrer un Projet">Start a Project</span> <span class="mark">-&gt;</span></a>
+              <a class="btn ghost" href="#solutions" data-en="View Home Solutions" data-fr="Voir les Solutions Maison">View Home Solutions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="contact">
+      <div class="shell">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-en="Get in Touch" data-fr="Contactez-Nous">Get in Touch</p>
+          <h2 class="display" data-en="Let's design your space." data-fr="Concevons votre espace.">Let's design your space.</h2>
+          <p data-en="Tell us about your home and what you want to grow. We reply within one business day." data-fr="Parlez-nous de votre maison et de ce que vous voulez cultiver. Nous répondons sous un jour ouvré.">Tell us about your home and what you want to grow. We reply within one business day.</p>
+        </div>
+        <div class="contact-grid reveal">
+          <div class="contact-info">
+            <div class="contact-photo">
+              <img src="/office-breakout-space.png" alt="Espace avec armoire hydroponique GreenRak intégrée">
+            </div>
+            <div class="contact-info-item">
+              <h3 data-en="Customer Email" data-fr="E-mail Client">Customer Email</h3>
+              <a href="mailto:hello@greenrak.com">hello@greenrak.com</a>
+            </div>
+            <div class="contact-info-item">
+              <h3 data-en="Phone" data-fr="Téléphone">Phone</h3>
+              <span>+213 XXX XXX XXX</span>
+            </div>
+            <div class="contact-info-item">
+              <h3 data-en="Showroom" data-fr="Showroom">Showroom</h3>
+              <span>Oran / Algiers / International</span>
+            </div>
+          </div>
+          <form class="contact-form" action="mailto:hello@greenrak.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name" data-en="Name" data-fr="Nom">Name</label>
+                <input id="cf-name" name="name" type="text" placeholder="Your full name" data-en="Your full name" data-fr="Votre nom complet" required>
+              </div>
+              <div class="field">
+                <label for="cf-phone" data-en="Phone" data-fr="Téléphone">Phone</label>
+                <input id="cf-phone" name="phone" type="tel" placeholder="+213 XXX XXX XXX" data-en="+213 XXX XXX XXX" data-fr="+213 XXX XXX XXX" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-email" data-en="Email" data-fr="E-mail">Email</label>
+                <input id="cf-email" name="email" type="email" placeholder="you@email.com" data-en="you@email.com" data-fr="vous@email.com" required>
+              </div>
+              <div class="field">
+                <label for="cf-city" data-en="City" data-fr="Ville">City</label>
+                <input id="cf-city" name="city" type="text" placeholder="Your city" data-en="Your city" data-fr="Votre ville" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-product" data-en="Desired Product" data-fr="Produit Souhaité">Desired Product</label>
+              <select id="cf-product" name="product" required>
+                <option value="" data-en="Choose a product" data-fr="Choisissez un produit">Choose a product</option>
+                <option value="hydroponic-cabinet" data-en="Hydroponic Cabinet" data-fr="Armoire Hydroponique">Hydroponic Cabinet</option>
+                <option value="green-wall" data-en="Green Wall" data-fr="Mur Végétal">Green Wall</option>
+                <option value="consumables" data-en="Consumables" data-fr="Consommables">Consumables</option>
+                <option value="not-sure" data-en="Not sure yet" data-fr="Je ne sais pas encore">Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cf-message" data-en="Message" data-fr="Message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Tell us about your space and goals" data-en="Tell us about your space and goals" data-fr="Parlez-nous de votre espace et de vos objectifs" required></textarea>
+            </div>
+            <button class="btn orange" type="submit"><span data-en="Send Message" data-fr="Envoyer le Message">Send Message</span> <span class="mark">-&gt;</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-watermark" aria-hidden="true">GREENRAK</div>
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img class="brand-logo" src="/logo%20sans%20background.png" alt="GreenRak Hydroponics">
+          </div>
+          <h2 class="display" data-en="Bringing living greenery into every home." data-fr="Apporter de la verdure vivante dans chaque foyer.">Bringing living greenery into every home.</h2>
+          <div class="footer-contact">
+            <a href="mailto:hello@greenrak.com">hello@greenrak.com</a>
+            <span>+213 XXX XXX XXX</span>
+            <span>Oran / Algiers / International</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3 data-en="Navigation" data-fr="Navigation">Navigation</h3>
+          <a href="/" data-en="Home" data-fr="Accueil">Home</a>
+          <a href="#vision" data-en="Our Vision" data-fr="Notre Vision">Our Vision</a>
+            <a href="#solutions" data-en="Solutions" data-fr="Solutions">Solutions</a>
+          <a href="#technology" data-en="Technology" data-fr="Technologie">Technology</a>
+          <a href="#contact" data-en="Contact" data-fr="Contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h3 data-en="Connect" data-fr="Suivez-nous">Connect</h3>
+          <a href="#">LinkedIn -&gt;</a>
+          <a href="#">Instagram -&gt;</a>
+          <a href="#">X -&gt;</a>
+          <a href="#">YouTube -&gt;</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-en="Copyright 2026 GreenRak Hydroponics. All rights reserved." data-fr="Copyright 2026 GreenRak Hydroponics. Tous droits réservés.">Copyright 2026 GreenRak Hydroponics. All rights reserved.</p>
+        <p data-en="Home Hydroponics / Smart Growing Furniture" data-fr="Hydroponie Domestique / Mobilier de Culture Intelligent">Home Hydroponics / Smart Growing Furniture</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById("siteHeader");
+    const sentinel = document.querySelector(".header-sentinel");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileLinks = document.querySelectorAll(".mobile-panel a");
+
+    const headerObserver = new IntersectionObserver(([entry]) => {
+      header.classList.toggle("is-solid", !entry.isIntersecting);
+    });
+
+    headerObserver.observe(sentinel);
+
+    // ── Grow Ribbon — infinite auto-scroll with smooth hover slow-down ──
+    (function () {
+      const ribbon = document.getElementById('growRibbon');
+      if (!ribbon) return;
+
+      const SPEED_NORMAL = 0.55; // px per frame
+      const SPEED_HOVER  = 0.10; // px per frame when hovered
+      const LERP         = 0.055; // smoothing factor
+
+      let pos        = 0;
+      let speed      = SPEED_NORMAL;
+      let halfWidth  = 0;
+      let rafId      = null;
+      let hovered    = false;
+
+      function measure() {
+        halfWidth = ribbon.scrollWidth / 2;
+      }
+
+      function tick() {
+        const target = hovered ? SPEED_HOVER : SPEED_NORMAL;
+        speed += (target - speed) * LERP;
+        pos   += speed;
+        if (halfWidth > 0 && pos >= halfWidth) pos -= halfWidth;
+        ribbon.style.transform = 'translateX(-' + pos.toFixed(2) + 'px)';
+        rafId = requestAnimationFrame(tick);
+      }
+
+      ribbon.addEventListener('mouseenter', () => { hovered = true; });
+      ribbon.addEventListener('mouseleave', () => { hovered = false; });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          cancelAnimationFrame(rafId);
+        } else {
+          measure();
+          tick();
+        }
+      });
+
+      if (document.readyState === 'complete') {
+        measure(); tick();
+      } else {
+        window.addEventListener('load', () => { measure(); tick(); });
+      }
+    })();
+
+    const LANG_KEY = "greenrak-lang";
+    const langButtons = document.querySelectorAll(".lang-btn");
+    const translatable = document.querySelectorAll("[data-en]");
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    const titleText = {
+      en: "GreenRak Hydroponics | Home Hydroponic Furniture",
+      fr: "GreenRak Hydroponics | Mobilier Hydroponique pour la Maison"
+    };
+    const metaDescText = {
+      en: metaDescEl.getAttribute("content"),
+      fr: "GreenRak Hydroponics conçoit des armoires hydroponiques intelligentes, des murs végétaux décoratifs et du mobilier de culture pour la maison."
+    };
+    const menuLabels = {
+      en: { open: "Open menu", close: "Close menu" },
+      fr: { open: "Ouvrir le menu", close: "Fermer le menu" }
+    };
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      translatable.forEach((el) => {
+        const value = lang === "fr" ? el.dataset.fr : el.dataset.en;
+        if (value == null) return;
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+          el.placeholder = value;
+        } else {
+          el.textContent = value;
+        }
+      });
+      document.title = titleText[lang];
+      if (metaDescEl) metaDescEl.setAttribute("content", metaDescText[lang]);
+      langButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
+      const isOpen = document.body.classList.contains("nav-open");
+      menuToggle.setAttribute("aria-label", isOpen ? menuLabels[lang].close : menuLabels[lang].open);
+      localStorage.setItem(LANG_KEY, lang);
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    const storedLang = localStorage.getItem(LANG_KEY);
+    applyLanguage(storedLang === "fr" ? "fr" : "en");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = document.body.classList.toggle("nav-open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? menuLabels[currentLang].close : menuLabels[currentLang].open);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        document.body.classList.remove("nav-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open menu");
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16, rootMargin: "0px 0px -48px 0px" });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+  </script>
+</body>
+</html>

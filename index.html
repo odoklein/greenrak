@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose the GreenRak experience that matches your profile: particulier or professionnel.">
+  <title>GreenRak Hydroponics | Choose Your Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --emerald: #0C3B38;
+      --dark-green: #083734;
+      --near-black: #021F1C;
+      --paper: #F4F0E8;
+      --orange: #FF9E1B;
+      --green-accent: #58C77B;
+      --soft-grey: #E6E2DA;
+      --card-green: #123F39;
+      --line-light: rgb(244 240 232 / 0.13);
+      --muted-light: rgb(244 240 232 / 0.68);
+      --radius: 16px;
+      --max: 1440px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      overflow: hidden;
+      background: #040e0c;
+      color: var(--paper);
+      font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .display {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ── Floating header UI ─────────────────────────────── */
+    .gate-brand {
+      position: fixed;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 22px;
+      white-space: nowrap;
+    }
+
+    .gate-brand img {
+      display: block;
+      height: 96px;
+      width: auto;
+      filter: drop-shadow(0 2px 10px rgba(0,0,0,0.85)) drop-shadow(0 0 4px rgba(0,0,0,0.6));
+    }
+
+    .gate-lang {
+      position: fixed;
+      top: 30px;
+      right: 36px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      border: 1px solid rgb(244 240 232 / 0.16);
+      border-radius: 999px;
+      background: rgb(0 0 0 / 0.28);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 4px;
+    }
+
+    .gate-lang .lang-btn {
+      min-width: 36px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: rgb(244 240 232 / 0.50);
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .gate-lang .lang-btn.active {
+      background: var(--orange);
+      color: #0D0A06;
+    }
+
+    /* ── Full-screen split ──────────────────────────────── */
+    .gate-split {
+      display: flex;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gate-half {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      color: var(--paper);
+      text-decoration: none;
+    }
+
+    .gate-half:focus-visible {
+      outline: 3px solid var(--paper);
+      outline-offset: -3px;
+    }
+
+    /* Background image */
+    .gate-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      will-change: transform;
+      transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-home .gate-bg {
+      background-image: url('/portail%20particulier.png');
+      background-position: 68% center;
+    }
+
+    .gate-pro .gate-bg {
+      background-image: url('/portail%20pro.png');
+      background-position: center center;
+    }
+
+    .gate-half:hover .gate-bg {
+      transform: scale(1.05);
+    }
+
+    /* Gradient overlay */
+    .gate-overlay {
+      position: absolute;
+      inset: 0;
+      transition: opacity 600ms ease;
+    }
+
+    .gate-home .gate-overlay {
+      background:
+        linear-gradient(to top,
+          rgba(2, 18, 13, 0.96) 0%,
+          rgba(4, 28, 20, 0.70) 30%,
+          rgba(6, 40, 28, 0.38) 58%,
+          rgba(2, 18, 12, 0.10) 100%
+        ),
+        linear-gradient(to right,
+          rgba(2, 16, 12, 0.38) 0%,
+          transparent 55%
+        );
+    }
+
+    .gate-pro .gate-overlay {
+      background:
+        linear-gradient(to top,
+          rgba(10, 6, 2, 0.96) 0%,
+          rgba(16, 10, 3, 0.68) 30%,
+          rgba(24, 15, 4, 0.36) 58%,
+          rgba(14, 9, 2, 0.10) 100%
+        ),
+        linear-gradient(to right,
+          rgba(10, 6, 2, 0.36) 0%,
+          transparent 55%
+        );
+    }
+
+    .gate-half:hover .gate-overlay {
+      opacity: 0.82;
+    }
+
+    /* Vertical separator */
+    .gate-vline {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-0.5px);
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgb(244 240 232 / 0.18) 16%,
+        rgb(244 240 232 / 0.18) 84%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Content */
+    .gate-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(38px, 5vw, 76px) clamp(56px, 7vw, 92px);
+      max-width: 600px;
+    }
+
+    .gate-accent {
+      display: block;
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+      transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-home .gate-accent { background: var(--green-accent); }
+    .gate-pro  .gate-accent { background: var(--orange); }
+
+    .gate-half:hover .gate-accent { width: 48px; }
+
+    .gate-label {
+      display: block;
+      font-size: 0.60rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .gate-home .gate-label { color: rgb(88 199 123 / 0.80); }
+    .gate-pro  .gate-label { color: rgb(255 158 27 / 0.80); }
+
+    .gate-title {
+      display: block;
+      font-size: clamp(2.8rem, 4.8vw, 6rem);
+      font-weight: 800;
+      line-height: 0.93;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+
+    .gate-desc {
+      max-width: 340px;
+      color: rgb(244 240 232 / 0.62);
+      font-size: clamp(0.85rem, 1vw, 0.97rem);
+      line-height: 1.74;
+      margin-bottom: 36px;
+    }
+
+    .gate-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgb(244 240 232 / 0.78);
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgb(244 240 232 / 0.22);
+      transition: gap 350ms ease, color 280ms ease, border-color 280ms ease;
+    }
+
+    .gate-cta-arrow {
+      display: inline-block;
+      transition: transform 350ms ease;
+    }
+
+    .gate-half:hover .gate-cta { gap: 16px; }
+    .gate-half:hover .gate-cta-arrow { transform: translateX(4px); }
+
+    .gate-home:hover .gate-cta {
+      color: var(--green-accent);
+      border-color: rgb(88 199 123 / 0.45);
+    }
+
+    .gate-pro:hover .gate-cta {
+      color: var(--orange);
+      border-color: rgb(255 158 27 / 0.45);
+    }
+
+    /* ── Reduced motion ─────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      .gate-bg {
+        transition: none;
+      }
+      .gate-half:hover .gate-bg {
+        transform: none;
+      }
+      .gate-accent,
+      .gate-cta,
+      .gate-cta-arrow,
+      .gate-overlay {
+        transition: none;
+      }
+    }
+
+    /* ── Mobile: vertical stack ─────────────────────────── */
+    @media (max-width: 820px) {
+      body {
+        overflow: auto;
+      }
+
+      .gate-split {
+        flex-direction: column;
+        height: auto;
+        min-height: 100dvh;
+      }
+
+      .gate-half {
+        min-height: 52dvh;
+      }
+
+      .gate-vline {
+        top: 50%;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: 100%;
+        height: 1px;
+        transform: translateY(-0.5px);
+        background: linear-gradient(
+          to right,
+          transparent 0%,
+          rgb(244 240 232 / 0.18) 14%,
+          rgb(244 240 232 / 0.18) 86%,
+          transparent 100%
+        );
+      }
+
+      .gate-brand {
+        top: 20px;
+        padding: 7px 16px;
+      }
+
+      .gate-brand img {
+        height: 72px;
+      }
+
+      .gate-lang {
+        top: 18px;
+        right: 18px;
+      }
+
+      .gate-content {
+        padding: 0 clamp(24px, 6vw, 40px) clamp(36px, 5vw, 52px);
+        max-width: none;
+      }
+
+      .gate-title {
+        font-size: clamp(2.4rem, 7vw, 3.6rem);
+      }
+
+      .gate-desc {
+        max-width: 480px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gate-half {
+        min-height: 50dvh;
+      }
+
+      .gate-title {
+        font-size: clamp(2rem, 8vw, 2.8rem);
+      }
+
+      .gate-desc {
+        font-size: 0.84rem;
+        margin-bottom: 26px;
+      }
+
+      .gate-lang {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="visually-hidden" data-en="GreenRak — Choose your experience" data-fr="GreenRak — Choisissez votre expérience">GreenRak — Choose your experience</h1>
+
+  <!-- Floating brand mark -->
+  <div class="gate-brand" aria-hidden="true">
+    <img src="/logo%20sans%20background.png" alt="">
+  </div>
+
+  <!-- Floating language toggle -->
+  <div class="gate-lang" role="group" aria-label="Language / Langue">
+    <button type="button" class="lang-btn active" data-lang="en">EN</button>
+    <button type="button" class="lang-btn" data-lang="fr">FR</button>
+  </div>
+
+  <main class="gate-split" aria-label="Choose your GreenRak experience">
+
+    <!-- Left — Particulier -->
+    <a class="gate-half gate-home" href="/home"
+       aria-label="Particulier — accéder à l'espace maison">
+      <div class="gate-bg" role="img" aria-hidden="true"></div>
+      <div class="gate-overlay" aria-hidden="true"></div>
+      <div class="gate-content">
+        <span class="gate-accent" aria-hidden="true"></span>
+        <span class="gate-label"
+              data-en="Particulier · Home" data-fr="Particulier · Maison">Particulier · Maison</span>
+        <span class="gate-title display"
+              data-en="For your home" data-fr="Pour votre maison">Pour votre maison</span>
+        <p class="gate-desc"
+           data-en="Smart hydroponic furniture, decorative walls, and simple home automation for your living spaces."
+           data-fr="Mobilier hydroponique intelligent, murs décoratifs et domotique simple pour votre intérieur.">Mobilier hydroponique intelligent, murs décoratifs et domotique simple pour votre intérieur.</p>
+        <span class="gate-cta">
+          <span data-en="Enter" data-fr="Accéder">Accéder</span>
+          <span class="gate-cta-arrow" aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+
+    <!-- Separator -->
+    <div class="gate-vline" aria-hidden="true"></div>
+
+    <!-- Right — Professionnel -->
+    <a class="gate-half gate-pro" href="/professional"
+       aria-label="Professionnel — accéder à l'espace industrie">
+      <div class="gate-bg" role="img" aria-hidden="true"></div>
+      <div class="gate-overlay" aria-hidden="true"></div>
+      <div class="gate-content">
+        <span class="gate-accent" aria-hidden="true"></span>
+        <span class="gate-label"
+              data-en="Professionnel · Industry" data-fr="Professionnel · Industrie">Professionnel · Industrie</span>
+        <span class="gate-title display"
+              data-en="For your business" data-fr="Pour votre activité">Pour votre activité</span>
+        <p class="gate-desc"
+           data-en="Modular hydroponic racks, commercial installations, and scalable production systems built for performance and ROI."
+           data-fr="Racks hydroponiques modulaires, installations commerciales et systèmes de production évolutifs conçus pour la performance.">Racks hydroponiques modulaires, installations commerciales et systèmes de production évolutifs conçus pour la performance.</p>
+        <span class="gate-cta">
+          <span data-en="Enter" data-fr="Accéder">Accéder</span>
+          <span class="gate-cta-arrow" aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+
+  </main>
+
+  <script>
+    const GATE_KEY  = "greenrak-gate";
+    const LANG_KEY  = "greenrak-lang";
+
+    /* Gate selection — persist audience before navigating */
+    document.querySelectorAll(".gate-half").forEach((half) => {
+      half.addEventListener("click", () => {
+        const audience = half.classList.contains("gate-pro") ? "professionnel" : "particulier";
+        try { localStorage.setItem(GATE_KEY, audience); } catch (_) {}
+      });
+    });
+
+    /* Language switcher */
+    const langButtons   = document.querySelectorAll(".lang-btn");
+    const translatable  = document.querySelectorAll("[data-en]");
+    const metaDescEl    = document.querySelector('meta[name="description"]');
+
+    const titleText = {
+      en: "GreenRak Hydroponics | Choose Your Experience",
+      fr: "GreenRak Hydroponics | Choisissez Votre Expérience"
+    };
+    const metaDescText = {
+      en: metaDescEl ? metaDescEl.getAttribute("content") : "",
+      fr: "Choisissez l'expérience GreenRak adaptée à votre profil : particulier ou professionnel."
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      translatable.forEach((el) => {
+        const value = lang === "fr" ? el.dataset.fr : el.dataset.en;
+        if (value == null) return;
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+          el.placeholder = value;
+        } else {
+          el.textContent = value;
+        }
+      });
+      document.title = titleText[lang];
+      if (metaDescEl) metaDescEl.setAttribute("content", metaDescText[lang]);
+      langButtons.forEach((btn) => btn.classList.toggle("active", btn.dataset.lang === lang));
+      try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    try {
+      const storedLang = localStorage.getItem(LANG_KEY);
+      applyLanguage(storedLang === "fr" ? "fr" : "en");
+    } catch (_) {
+      applyLanguage("en");
+    }
+  </script>
+</body>
+</html>
