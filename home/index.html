@@ -30,7 +30,7 @@
       --card-green: #123F39;
       --line-light: rgb(244 240 232 / 0.13);
       --line-dark: rgb(2 31 28 / 0.12);
-      --muted-light: rgb(244 240 232 / 0.68);
+      --muted-light: rgb(244 240 232 / 0.72);
       --muted-dark: rgb(2 31 28 / 0.66);
       --radius: 16px;
       --max: 1440px;
@@ -267,7 +267,7 @@
       font-weight: 800;
       white-space: nowrap;
       color: rgb(2 31 28 / 0.72);
-      transition: background 200ms ease, color 200ms ease;
+      transition: background 160ms ease-out, color 160ms ease-out;
     }
 
     .main-nav a:hover,
@@ -548,11 +548,11 @@
       background: rgb(18 63 57 / 0.82);
       box-shadow: 0 28px 80px rgb(0 0 0 / 0.26);
       backdrop-filter: blur(18px);
-      transition: transform 260ms ease, border-color 260ms ease;
+      transition: transform 160ms ease-out, border-color 160ms ease-out;
     }
 
     .pilot-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-3px);
       border-color: rgb(244 240 232 / 0.34);
     }
 
@@ -575,7 +575,7 @@
     }
 
     .pilot-card p {
-      color: rgb(244 240 232 / 0.54);
+      color: rgb(244 240 232 / 0.65);
       font-size: 0.76rem;
       line-height: 1.55;
     }
@@ -610,6 +610,7 @@
       font-weight: 800;
       line-height: 0.96;
       text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .intro-panel {
@@ -636,7 +637,7 @@
       display: grid;
       gap: 16px;
       max-width: 760px;
-      margin-bottom: 46px;
+      margin-bottom: 54px;
     }
 
     .section-head.center {
@@ -649,6 +650,7 @@
       font-weight: 800;
       line-height: 0.98;
       text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .section-head p {
@@ -675,11 +677,12 @@
     .expertise-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 22px;
     }
 
     .expertise-grid.cols-4 {
       grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
     }
 
     .expert-card {
@@ -687,11 +690,11 @@
       border: 1px solid var(--line-light);
       border-radius: var(--radius);
       background: var(--card-green);
-      transition: transform 250ms ease, border-color 250ms ease, background 250ms ease;
+      transition: transform 160ms ease-out, border-color 160ms ease-out, background 160ms ease-out;
     }
 
     .expert-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-3px);
       border-color: rgb(244 240 232 / 0.32);
       background: #164a43;
     }
@@ -707,31 +710,32 @@
       height: 100%;
       object-fit: cover;
       filter: saturate(1.22) contrast(1.06) brightness(0.83);
-      transition: transform 550ms ease;
+      transition: transform 400ms ease-out;
     }
 
     .expert-card:hover img,
     .expert-card:hover .img-placeholder {
-      transform: scale(1.06);
+      transform: scale(1.04);
     }
 
     .expert-card .body {
-      padding: 24px;
+      padding: 28px;
     }
 
     .expert-card.no-image .body {
-      padding: 32px 26px;
+      padding: 36px 30px;
     }
 
     .expert-card h3 {
       margin-bottom: 12px;
       font-size: 1.08rem;
       line-height: 1.18;
+      letter-spacing: 0.01em;
     }
 
     .expert-card p {
       min-height: 92px;
-      color: rgb(244 240 232 / 0.58);
+      color: rgb(244 240 232 / 0.68);
       font-size: 0.9rem;
       line-height: 1.65;
     }
@@ -834,7 +838,7 @@
     .services-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 22px;
     }
 
     .service-tile {
@@ -844,11 +848,11 @@
       border: 1px solid var(--line-light);
       border-radius: var(--radius);
       background: var(--card-green);
-      transition: transform 250ms ease, border-color 250ms ease;
+      transition: transform 160ms ease-out, border-color 160ms ease-out;
     }
 
     .service-tile:hover {
-      transform: translateY(-4px);
+      transform: translateY(-3px);
       border-color: rgb(244 240 232 / 0.32);
     }
 
@@ -894,12 +898,12 @@
       min-height: 430px;
       object-fit: cover;
       filter: saturate(1.22) contrast(1.04) brightness(0.82);
-      transition: transform 650ms ease;
+      transition: transform 400ms ease-out;
     }
 
     .service-tile:hover .service-image img,
     .service-tile:hover .service-image .img-placeholder {
-      transform: scale(1.05);
+      transform: scale(1.03);
     }
 
     .service-image::after {
@@ -945,12 +949,12 @@
       height: 100%;
       object-fit: cover;
       filter: saturate(1.26) contrast(1.08) brightness(0.82);
-      transition: transform 650ms ease, filter 650ms ease;
+      transition: transform 400ms ease-out, filter 400ms ease-out;
     }
 
     .strip-item:hover img,
     .strip-item:hover .img-placeholder {
-      transform: scale(1.055);
+      transform: scale(1.03);
       filter: saturate(1.38) contrast(1.1) brightness(0.65);
     }
 
@@ -978,20 +982,20 @@
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 22px;
     }
 
     .project-card {
       overflow: hidden;
-      border: 1px solid var(--line-dark);
+      border: 1px solid var(--line-light);
       border-radius: var(--radius);
-      background: white;
-      transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+      background: var(--card-green);
+      transition: transform 160ms ease-out, box-shadow 160ms ease-out, border-color 160ms ease-out;
     }
 
     .project-card:hover {
-      transform: translateY(-5px);
-      border-color: rgb(12 59 56 / 0.22);
+      transform: translateY(-3px);
+      border-color: rgb(88 199 123 / 0.32);
       box-shadow: 0 24px 70px rgb(2 31 28 / 0.12);
     }
 
@@ -1006,16 +1010,16 @@
       height: 100%;
       object-fit: cover;
       filter: saturate(1.15) contrast(1.03);
-      transition: transform 550ms ease;
+      transition: transform 400ms ease-out;
     }
 
     .project-card:hover img,
     .project-card:hover .img-placeholder {
-      transform: scale(1.055);
+      transform: scale(1.04);
     }
 
     .project-card .body {
-      padding: 22px;
+      padding: 26px;
     }
 
     .meta-row {
@@ -1028,7 +1032,7 @@
     }
 
     .category {
-      color: var(--emerald);
+      color: var(--orange);
       font-size: 0.64rem;
       font-weight: 900;
       letter-spacing: 0.14em;
@@ -1042,7 +1046,7 @@
       border-radius: 999px;
       background: rgb(88 199 123 / 0.12);
       padding: 5px 10px;
-      color: var(--near-black);
+      color: var(--paper);
       font-size: 0.62rem;
       font-weight: 900;
       letter-spacing: 0.09em;
@@ -1050,14 +1054,14 @@
     }
 
     .project-card h3 {
-      color: var(--near-black);
+      color: var(--paper);
       font-size: 1.16rem;
       line-height: 1.2;
     }
 
     .project-card p {
       margin-top: 12px;
-      color: var(--muted-dark);
+      color: var(--muted-light);
       font-size: 0.9rem;
       line-height: 1.65;
     }
@@ -1073,7 +1077,7 @@
       display: flex;
       align-items: baseline;
       gap: 10px;
-      color: var(--muted-dark);
+      color: var(--muted-light);
       font-size: 0.87rem;
       line-height: 1.5;
     }
@@ -1089,7 +1093,7 @@
     .flip-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 22px;
     }
 
     .flip-card {
@@ -1128,7 +1132,7 @@
       border: 1px solid var(--line-light);
       background: var(--card-green);
       padding: 28px 24px;
-      transition: border-color 250ms ease;
+      transition: border-color 160ms ease-out;
     }
 
     .flip-card:hover .flip-front {
@@ -1150,7 +1154,7 @@
 
     .flip-front p {
       margin-top: 8px;
-      color: rgb(244 240 232 / 0.56);
+      color: rgb(244 240 232 / 0.66);
       font-size: 0.84rem;
       line-height: 1.55;
     }
@@ -1504,7 +1508,7 @@
     .field select,
     .field textarea {
       width: 100%;
-      border: 1px solid rgb(244 240 232 / 0.18);
+      border: 1px solid rgb(244 240 232 / 0.22);
       border-radius: 12px;
       background: rgb(2 31 28 / 0.35);
       color: var(--paper);
@@ -1579,6 +1583,7 @@
       font-weight: 800;
       line-height: 0.96;
       text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
     .cta-box p {
@@ -1666,7 +1671,7 @@
       margin-bottom: 12px;
       color: rgb(244 240 232 / 0.72);
       font-size: 0.95rem;
-      transition: color 180ms ease;
+      transition: color 160ms ease-out;
     }
 
     .footer-col a:hover {
